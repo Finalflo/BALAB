@@ -7,14 +7,17 @@ Guide de validation, à suivre par Florent (et Julie à partir de l'étape 4).
 1. **Partage des agendas** : dans Google Agenda (sur ordinateur), Paramètres → votre agenda →
    « Partager avec des personnes » → ajouter l'autre parent avec « Voir tous les détails des
    événements ». Chacun le fait de son côté.
-2. **Repo public sur GitHub**, avec GitHub Pages activé (source : GitHub Actions).
+2. **Repo public sur GitHub** (`Finalflo/BALAB`) : Settings → Pages → Source : « GitHub Actions ».
+   La page est publiée depuis `main` à l'adresse **`https://finalflo.github.io/BALAB/`** (barre
+   oblique finale comprise, partout).
 3. **Projet Google Cloud** (console.cloud.google.com) :
    - créer un projet « BALAB » ;
    - activer « Google Calendar API » ;
    - écran de consentement OAuth : type « Externe », statut « Test », ajouter vos deux adresses comme
      utilisateurs test, autorisation `calendar.events` ;
    - identifiants → « ID client OAuth » de type « Application Web » ;
-     origines JavaScript autorisées et URI de redirection : l'adresse GitHub Pages de la page de test ;
+     origines JavaScript autorisées : `https://finalflo.github.io` et `http://localhost:5173` ;
+     URI de redirection autorisées : `https://finalflo.github.io/BALAB/` et `http://localhost:5173/` ;
    - copier l'ID client dans `spike/config.js` (il est public, voir research R9).
 4. **Jeton Todoist** : Todoist → Paramètres → Intégrations → Développeur → copier le jeton API.
    Ne jamais le coller ailleurs que dans la page de test.
@@ -42,7 +45,7 @@ Attendu : tests au vert ; la page se charge, affiche le formulaire de configurat
 | 2 | US3 : Florent crée « [TEST BALAB] Danse » pour Elise, dépose Florent, récupère Julie | Visible dans l'app Google Agenda de Florent ; Julie reçoit l'invitation |
 | 3 | US3 : Julie rafraîchit la page sur son téléphone | L'événement affiche Elise et la logistique en moins d'une minute |
 | 4 | US4 : saisir le jeton Todoist, lister, créer et cocher une tâche | Projets listés (partagés identifiés) ; tâche visible puis cochée dans l'app Todoist en moins de 30 s |
-| 5 | US2 : utiliser la page plusieurs fois par jour pendant 7 jours, variante A les jours 1-3, B les jours 4-7 (ou celle qui fonctionne) | Journal rempli ; répondre honnêtement à « mot de passe demandé ? » |
+| 5 | US2 : utiliser la page plusieurs fois par jour pendant 7 jours, variante A les jours 1 à 3, variante B les jours 4 à 7 (au moins 3 jours chacune) | Journal rempli ; répondre honnêtement à « mot de passe demandé ? » |
 | 6 | US2 : exporter le journal (bouton « Partager le journal ») | Texte sans adresse e-mail ni titre d'événement |
 | 7 | Nettoyage : « Supprimer les éléments de test » sur chaque téléphone ; supprimer le projet « BALAB test » dans Todoist | Plus aucun « [TEST BALAB] » |
 

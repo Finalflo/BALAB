@@ -41,9 +41,9 @@ US1, US2, US4 (P1) → US3 (P2) → US5 (P1, rapport : a besoin des résultats d
 - [ ] T003 [P] Créer `spike/style.css` : mise en page mobile à une colonne, zones tactiles ≥ 44 px, contrastes accessibles, mode clair et sombre via `prefers-color-scheme` (constitution IV)
 - [ ] T004 [P] Créer `spike/manifest.webmanifest` (`name` « BALAB test », `display: standalone`, `start_url` et `scope` relatifs `./`, couleurs, icônes) et générer deux icônes PNG 192 et 512 px unies avec le texte « B » dans `spike/icons/` (aucune photo)
 - [ ] T005 [P] Créer `spike/sw.js` : service worker minimal (install/activate/fetch passe-plat) pour l'installabilité, **sans cache de données** (plan, Technical Context)
-- [ ] T006 [P] Créer `spike/config.js` exportant `GOOGLE_CLIENT_ID` (valeur vide `""` par défaut, commentaire : identifiant public par nature, voir research R9) et `SCOPE_GOOGLE = "https://www.googleapis.com/auth/calendar.events"` (research R4)
-- [ ] T007 [P] Créer `.github/workflows/spike-pages.yml` : publication du dossier `spike/` sur GitHub Pages via `actions/upload-pages-artifact` et `actions/deploy-pages`, déclenchée sur push de la branche `001-spike-faisabilite` et manuellement, après exécution de `node --test spike/tests/`
-- [ ] T008 [P] Ajouter au `.gitignore` racine `spike/config.local.js` (surcharge locale éventuelle, jamais commitée)
+- [ ] T006 [P] Créer `spike/config.js` exportant `GOOGLE_CLIENT_ID` (valeur vide `""` par défaut, commentaire : identifiant public par nature, voir research R9) `SCOPE_GOOGLE = "https://www.googleapis.com/auth/calendar.events"` (research R4) et `adresseDeRetour()` qui renvoie l'origine + le chemin de la page, toujours terminé par `/`, sans requête ni fragment (`https://finalflo.github.io/BALAB/` en production, quickstart §1)
+- [ ] T007 [P] Créer `.github/workflows/spike-pages.yml` : publication du dossier `spike/` sur GitHub Pages via `actions/upload-pages-artifact` et `actions/deploy-pages`, déclenchée sur push de `main` (seule branche autorisée par défaut par GitHub Pages) et manuellement, après exécution de `node --test spike/tests/`
+- [ ] T008 [P] Ajouter au `.gitignore` racine `spike/config.local.js`, et faire charger ce fichier facultatif par `spike/src/app.js` s'il existe (surcharge locale de `GOOGLE_CLIENT_ID` pour le développement, jamais commitée)
 
 ---
 
@@ -75,11 +75,13 @@ US1, US2, US4 (P1) → US3 (P2) → US5 (P1, rapport : a besoin des résultats d
 
 ### Implementation for User Story 1
 
-- [ ] T015 [P] [US1] Implémenter `spike/src/pure/merge-events.js` : `mergeEvents(mesEvenements, evenementsAutre)` → liste d'Événements affichés conforme à data-model.md `Événement affiché.cle` et `Événement affiché.agendas`, en lisant aussi `enfant`, `depose`, `recupere` via `balab-props.js` si disponible (sinon `undefined`)
+- [ ] T015 [P] [US1] Implémenter `spike/src/pure/merge-events.js` : `mergeEvents(mesEvenements, evenementsAutre)` → liste d'Événements affichés conforme à data-model.md `Événement affiché.cle` et `Événement affiché.agendas` ; conserve l'objet Google d'origine dans un champ `source` pour un enrichissement ultérieur (aucune dépendance à US3)
 - [ ] T016 [US1] Implémenter `spike/src/auth-google.js`, variante A (fenêtre) : chargement dynamique de `https://accounts.google.com/gsi/client`, `initTokenClient` avec `GOOGLE_CLIENT_ID`, `SCOPE_GOOGLE` et `login_hint` = data-model.md `Configuration.monAdresse` ; `connecter()` (`prompt: 'consent'`, déclenché par un tap) et `renouveler()` (`prompt: ''`) ; vérification que le `scope` accordé contient `calendar.events` sinon erreur `acces-refuse` ; jeton gardé en mémoire avec son expiration (contracts/google-calendar.md, Variante A)
-- [ ] T017 [US1] Ajouter à `spike/src/auth-google.js` la variante B (redirection) : construction de l'URL `https://accounts.google.com/o/oauth2/v2/auth` (`response_type=token`, `redirect_uri` = adresse de la page sans fragment, `state` aléatoire mémorisé en `sessionStorage`, `prompt` `consent` ou `none`), lecture et vérification du fragment au retour, effacement immédiat du fragment via `history.replaceState`, gestion de `error=interaction_required|login_required` (contracts/google-calendar.md, Variante B) ; sélection de la variante selon data-model.md `Configuration.varianteConnexion`
+- [ ] T017 [US1] Ajouter à `spike/src/auth-google.js` la variante B (redirection) : construction de l'URL `https://accounts.google.com/o/oauth2/v2/auth` (`response_type=token`, `redirect_uri` = `adresseDeRetour()` de `config.js`, `state` aléatoire mémorisé en `sessionStorage`, `prompt` `consent` ou `none`), lecture et vérification du fragment au retour, effacement immédiat du fragment via `history.replaceState`, gestion de `error=interaction_required|login_required|consent_required` ; vérification que le paramètre `scope` du retour contient `calendar.events`, sinon erreur `acces-refuse` (contracts/google-calendar.md, Variante B) ; sélection de la variante selon data-model.md `Configuration.varianteConnexion`
 - [ ] T018 [US1] Implémenter `spike/src/calendar.js` : `listerSeptJours(agendaId)` sur `GET /calendars/{agendaId}/events` avec les paramètres de contracts/google-calendar.md ; `401` → un seul nouvel essai après `renouveler()` ; `404` sur l'agenda de l'autre parent → message « L'agenda de l'autre parent n'est pas encore partagé avec vous » (spec, cas limites) ; erreurs passées à `classify-error.js`
 - [ ] T019 [US1] Brancher la section `#agendas` dans `spike/src/app.js` : bouton « Se connecter à Google », appel des deux listes, fusion via `merge-events.js`, affichage groupé par jour avec pastille « moi » / « autre » / « les deux », bouton « Rafraîchir », liste des autorisations demandées affichée en clair (FR-003)
+
+- [ ] T036 [US1] Dans `spike/src/app.js` et `spike/src/storage.js` : enregistrer sous `balab.spike.cache` la dernière liste d'événements affichée (titres compris, uniquement sur le téléphone) avec son heure, et l'afficher avec la mention « Hors ligne — données du JJ/MM à HH:MM » si le téléphone est hors ligne ou si Google ne répond pas (constitution IV)
 
 **Checkpoint**: US1 fonctionnelle et testable seule — décision partielle déjà possible sur la lecture croisée
 
@@ -93,7 +95,7 @@ US1, US2, US4 (P1) → US3 (P2) → US5 (P1, rapport : a besoin des résultats d
 
 ### Tests for User Story 2
 
-- [ ] T020 [P] [US2] Écrire `spike/tests/journal-stats.test.js` : calcul de `nbOuvertures`, `tauxSilencieux`, `nbReconnexions`, `reconnexionsParJour`, `tapsMax`, `motDePasseDemandes`, `dureeMoyenneEntreReconnexions` par appareil et par variante ; exclusion des ouvertures `premiere` et des ouvertures en mode `navigateur` ; verdict SC-002 vrai/faux selon les seuils (data-model.md, section Statistiques) ; export anonymisé sans `monAdresse`, `adresseAutreParent`, jeton ni titre
+- [ ] T020 [P] [US2] Écrire `spike/tests/journal-stats.test.js` : calcul de `nbOuvertures`, `tauxSilencieux`, `nbReconnexions`, `reconnexionsParJour`, `tapsMax`, `motDePasseDemandes`, `dureeMoyenneEntreReconnexions` par appareil et par variante ; exclusion des ouvertures `premiere` et des ouvertures en mode `navigateur` ; verdict SC-002 vrai/faux **par variante**, avec « données insuffisantes » si une variante couvre moins de 3 jours distincts (data-model.md, section Statistiques) ; export anonymisé sans `monAdresse`, `adresseAutreParent`, jeton ni titre
 
 ### Implementation for User Story 2
 
@@ -134,7 +136,7 @@ US1, US2, US4 (P1) → US3 (P2) → US5 (P1, rapport : a besoin des résultats d
 
 - [ ] T027 [P] [US3] Implémenter `spike/src/pure/balab-props.js` : `construireEvenementTest({ titre, debut, fin, enfant, depose, recupere, invite })` conforme à data-model.md `Événement de test.titre`, `Événement de test.début, fin` (défaut : demain, 1 h), `Événement de test.enfant`, `Événement de test.depose`, `Événement de test.recupere`, `Événement de test.marqueur`, `Événement de test.invité` et au corps JSON de contracts/google-calendar.md ; `lireProprietesBalab(evenementGoogle)` → `{ enfant, depose, recupere, estTest }`
 - [ ] T028 [US3] Ajouter à `spike/src/calendar.js` : `creerEvenementTest(corps)` (`POST …/primary/events?sendUpdates=all`) et `nettoyerEvenementsTest()` (recherche `sharedExtendedProperty=balab_test=1` depuis 30 jours puis `DELETE …?sendUpdates=all` pour chacun), selon contracts/google-calendar.md (FR-007, FR-009)
-- [ ] T029 [US3] Brancher la section `#evenement` dans `spike/src/app.js` : formulaire (titre, date et heure, enfant Paul/Elise, dépose, récupère), invitation automatique de data-model.md `Configuration.adresseAutreParent`, affichage de l'enfant et de la logistique dans la liste `#agendas` (FR-008), bouton « Supprimer les éléments de test » qui appelle `nettoyerEvenementsTest()` et indique le nombre supprimé ; le même bouton propose de cocher les tâches de test Todoist restantes
+- [ ] T029 [US3] Brancher la section `#evenement` dans `spike/src/app.js` : formulaire (titre, date et heure, enfant Paul/Elise, dépose, récupère), invitation automatique de data-model.md `Configuration.adresseAutreParent`, affichage de l'enfant et de la logistique dans la liste `#agendas` en appliquant `lireProprietesBalab()` au champ `source` de chaque événement affiché (FR-008), bouton « Supprimer les éléments de test » qui appelle `nettoyerEvenementsTest()` et indique le nombre supprimé ; le même bouton propose de cocher les tâches de test Todoist restantes
 
 **Checkpoint**: toutes les fonctions de mesure sont en place
 
@@ -146,7 +148,7 @@ US1, US2, US4 (P1) → US3 (P2) → US5 (P1, rapport : a besoin des résultats d
 
 **Independent Test**: chaque critère SC-001 à SC-007 a un résultat mesuré par téléphone et la recommandation est justifiée
 
-- [ ] T030 [US5] Créer le modèle `specs/001-spike-faisabilite/rapport.md` : tableau SC-001 à SC-007 × iPhone / Android (résultat mesuré, atteint ou non), section « Variante de connexion retenue », section « Problèmes rencontrés », section « Options de repli » (coût, impact sur la constitution), section « Plan B Todoist » à remplir seulement si US4 a échoué (FR-014 : ce qu'il transmet, ce qu'il ne stocke pas, coût, hébergement, conformité au principe I), section « Recommandation » (FR-017)
+- [ ] T030 [US5] Créer le modèle `specs/001-spike-faisabilite/rapport.md` : tableau SC-001 à SC-007 × iPhone / Android (résultat mesuré, atteint ou non), section « Variante de connexion retenue », section « Problèmes rencontrés », section « Options de repli » (coût, impact sur la constitution), section « Plan B Todoist » à remplir seulement si US4 a échoué (FR-014 : ce qu'il transmet, ce qu'il ne stocke pas, coût, hébergement, conformité au principe I), section « Recommandation » (FR-017) ; indiquer pour SC-001 et SC-004 que les durées sont chronométrées à la main
 - [ ] T031 [US5] Après les 7 jours, remplir `specs/001-spike-faisabilite/rapport.md` à partir des deux exports de journal et des observations de Florent et Julie ; vérifier qu'il ne contient ni adresse e-mail ni titre d'événement réel ; ajouter un résumé de décision lisible en moins de 10 minutes (SC-007)
 
 ---
@@ -219,6 +221,6 @@ Task: "Implémenter spike/src/todoist.js selon contracts/todoist.md"
 
 ## Notes
 
-- Total : 35 tâches. Chaque story reste vérifiable seule sur les téléphones.
+- Total : 36 tâches (T036, ajoutée après l'analyse, est placée dans US1). Chaque story reste vérifiable seule sur les téléphones.
 - Commit après chaque tâche ou groupe logique, sur la branche `001-spike-faisabilite`.
 - Le code de `spike/` est jetable : viser la clarté et la mesure, pas la réutilisation.

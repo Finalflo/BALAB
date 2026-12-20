@@ -31,7 +31,8 @@
 
 ## Notes
 
-- Validation passée à la 1re itération (2026-12-20).
+- Validation passée à la 1re itération (2026-12-20). Analyse `/speckit-analyze` : 10 points corrigés le
+  même jour (D1 cache hors ligne, D2 statut, C1 publication depuis main, F1 SC-002 par méthode, etc.).
 - Exception assumée : Google Agenda, Todoist, GitHub Pages et l'installation sur l'écran d'accueil
   sont nommés. Ce sont les services imposés par l'architecture validée et l'objet même du test,
   pas des choix d'implémentation. Les bibliothèques et protocoles (Google Identity Services, CORS,

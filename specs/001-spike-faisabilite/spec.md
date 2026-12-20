@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-20
 
-**Status**: Draft
+**Status**: Validée par Florent le 2026-12-20 (feu vert donné pour le développement nocturne)
 
 **Input**: User description: "Test technique (spike) de faisabilité pour BALAB, à mener avant les specs détaillées. Objectif : lever les deux incertitudes majeures de l'architecture PWA sans backend. (1) Connexion Google depuis une PWA installée sur iPhone (Safari, écran d'accueil) et sur Android (Chrome) avec Google Identity Services, sans secret serveur : obtenir un jeton d'accès Google Calendar en lecture/écriture, mesurer la durée de session et le comportement du renouvellement silencieux (combien de fois faut-il se reconnecter ?), vérifier la lecture de l'agenda de l'autre parent partagé en lecture, et l'écriture d'un événement avec extendedProperties + invitation de l'autre parent. (2) Appels directs à l'API Todoist depuis le navigateur (CORS) avec un jeton API personnel : lire les projets partagés existants, créer/cocher une tâche. Si un appel direct est impossible, documenter le plan B (micro-relais sans état). Livrable : une page de test minimale déployée sur GitHub Pages, jetable, et un rapport de résultats avec une recommandation go / no-go pour l'architecture. Utilisateurs : Florent (testeur principal) et Julie. Aucune donnée réelle dans le repo."
 
@@ -206,8 +206,9 @@ recommandation est justifiée.
 
 - **SC-001**: Sur les deux téléphones, la première connexion Google se fait en moins de 2 minutes,
   sans aide extérieure.
-- **SC-002**: Sur 7 jours d'usage réel, au moins 90 % des ouvertures depuis l'écran d'accueil donnent
-  accès aux agendas sans reconnexion. Seuil acceptable : au plus une reconnexion par jour, en 2 taps
+- **SC-002**: Sur 7 jours d'usage réel, avec au moins 3 jours par méthode de connexion, au moins 90 %
+  des ouvertures depuis l'écran d'accueil donnent accès aux agendas sans reconnexion, pour au moins
+  une des deux méthodes (seuil évalué séparément pour chaque méthode). Seuil acceptable : au plus une reconnexion par jour, en 2 taps
   maximum et sans saisie de mot de passe.
 - **SC-003**: 100 % des événements de l'autre parent visibles dans l'app Google Agenda sont aussi
   visibles dans la page, sans doublon.
@@ -228,7 +229,7 @@ recommandation est justifiée.
   test (décision du 2026-12-20).
 - Un projet Google Cloud gratuit, en mode « Test », est créé avec les deux adresses déclarées comme
   testeurs ; Florent fait cette configuration guidée par la documentation du test.
-- Le test dure 7 jours d'usage réel, soit la période au bout de laquelle les problèmes de
+- Le test dure 7 jours d'usage réel (au moins 3 jours pour chaque méthode de connexion), soit la période au bout de laquelle les problèmes de
   reconnexion apparaissent habituellement. Florent est le testeur principal ; Julie participe pour la
   lecture croisée, l'invitation et les statistiques de reconnexion sur son téléphone.
 - Les deux téléphones sont à jour (dernière version d'iOS et d'Android) et utilisent leur navigateur

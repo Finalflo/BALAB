@@ -21,7 +21,7 @@ Résultats déjà obtenus pendant la recherche ([research.md](./research.md)) :
 
 **Primary Dependencies**: aucune à l'exécution ; script Google Identity Services chargé depuis Google (variante A uniquement)
 
-**Storage**: `localStorage` du téléphone (configuration, jeton Todoist, journal) ; jeton Google en mémoire
+**Storage**: `localStorage` du téléphone (configuration, jeton Todoist, journal, dernière liste d'événements affichée) ; jeton Google en mémoire
 
 **Testing**: `node --test` (intégré à Node) pour les fonctions pures ; validation manuelle sur les deux téléphones ([quickstart.md](./quickstart.md))
 
@@ -29,7 +29,7 @@ Résultats déjà obtenus pendant la recherche ([research.md](./research.md)) :
 
 **Project Type**: page web statique installable (prototype jetable)
 
-**Performance Goals**: liste des agendas affichée en moins de 3 s sur 4G ; actions Todoist visibles dans l'app en moins de 30 s (SC-005)
+**Performance Goals**: ceux de la spec uniquement (SC-001, SC-004, SC-005) ; la durée d'obtention du jeton Google est consignée dans le journal (`dureeMs`)
 
 **Constraints**: aucun serveur, aucun secret, aucune donnée réelle dans le repo ; une seule autorisation Google (`calendar.events`)
 
@@ -44,7 +44,7 @@ Résultats déjà obtenus pendant la recherche ([research.md](./research.md)) :
 | I. Zéro backend opéré | ✅ | Site statique GitHub Pages ; appels directs Google et Todoist vérifiés ; relais seulement décrit, jamais construit |
 | II. Vie privée et sécurité | ✅ | Jetons sur le téléphone uniquement ; une seule autorisation Google ; aucun analytics ; ID client Google public par nature ; export du journal sans adresse ni titre ; pas de données enfants sensibles dans ce test |
 | III. Outils existants maîtres | ✅ | Les infos BALAB sont recopiées en clair dans la description de l'événement ; projets Todoist existants en lecture seule ; tout est nettoyé à la fin |
-| IV. Mobile d'abord et hors ligne | ✅ (partiel assumé) | Installation testée sur les deux téléphones ; interface en français ; état hors ligne détecté et consigné. Lecture hors ligne des données non requise pour un test jetable |
+| IV. Mobile d'abord et hors ligne | ✅ | Installation testée sur les deux téléphones ; interface en français ; état hors ligne détecté et consigné ; la dernière liste d'événements chargée reste affichée hors ligne (T036) |
 | V. Simplicité | ✅ | Zéro dépendance, un seul écran |
 | VI. Tests des intégrations | ⚠️ écart justifié | Voir Complexity Tracking |
 | Contraintes techniques (React, Vite, TanStack Query, IndexedDB) | ⚠️ écart justifié | Voir Complexity Tracking |
@@ -80,7 +80,7 @@ spike/                       # jetable : supprimé après la décision go / no-g
 ├── manifest.webmanifest     # installation sur l'écran d'accueil
 ├── sw.js                    # service worker minimal (installabilité, aucun cache de données)
 ├── icons/                   # icônes générées, sans photo
-├── config.js                # ID client Google (public)
+├── config.js                # ID client Google (public) et adresse de retour
 ├── src/
 │   ├── app.js               # assemblage de l'écran
 │   ├── auth-google.js       # variantes A et B, renouvellement, mesures

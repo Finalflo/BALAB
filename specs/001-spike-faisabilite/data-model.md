@@ -15,6 +15,11 @@ vivent dans Google Agenda et Todoist. Aucune donnée n'est commitée.
 
 Le jeton d'accès Google (≈ 1 h) est gardé **en mémoire** uniquement, avec son heure d'expiration.
 
+## Cache d'affichage (`balab.spike.cache`)
+
+`{ horodatage, evenements: [Événement affiché sans champ source] }` — dernière liste affichée, relue
+hors ligne ; reste sur le téléphone, effacée par « Supprimer les éléments de test ».
+
 ## Ouverture (`balab.spike.journal`, liste)
 
 | Champ | Type | Règles |
@@ -47,7 +52,7 @@ est consigné `effacementDetecte: true`.
 Par appareil et par variante, sur les ouvertures en mode `ecran-accueil` hors `premiere` :
 `nbOuvertures`, `tauxSilencieux` (%), `nbReconnexions`, `reconnexionsParJour`, `tapsMax`,
 `motDePasseDemandes`, `dureeMoyenneEntreReconnexions`.
-Seuils SC-002 : `tauxSilencieux ≥ 90 %` **et** `reconnexionsParJour ≤ 1` **et** `tapsMax ≤ 2` **et**
+Seuils SC-002, évalués **par variante** et seulement si la variante couvre au moins 3 jours distincts : `tauxSilencieux ≥ 90 %` **et** `reconnexionsParJour ≤ 1` **et** `tapsMax ≤ 2` **et**
 `motDePasseDemandes = 0` (hors première connexion).
 
 ## Événement de test (Google Agenda)
