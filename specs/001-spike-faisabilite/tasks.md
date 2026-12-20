@@ -219,6 +219,16 @@ Task: "Implémenter spike/src/todoist.js selon contracts/todoist.md"
 
 ---
 
+## Avancement (nuit du 2026-12-20)
+
+- 33 tâches sur 36 faites. Restent : T031 (rapport, après 7 jours), T034 (§2 local fait et au vert ;
+  §3-§4 sur téléphones à faire par Florent et Julie), T035 (après la décision).
+- Relecture de code indépendante : 12 points corrigés (connexion bloquée en variante A, ouvertures
+  « silencieuses » comptées à tort, ouverture abandonnée, première connexion, question mot de passe
+  perdue, faux diagnostic « appel bloqué », garde Todoist, cache hors ligne de la page, etc.).
+- Tests : 22 unitaires + parcours Playwright iPhone/Android × méthodes A/B, au vert, API simulées.
+- Prochaine action : [docs/A-FAIRE-FLORENT.md](../../docs/A-FAIRE-FLORENT.md).
+
 ## Notes
 
 - Total : 36 tâches (T036, ajoutée après l'analyse, est placée dans US1). Chaque story reste vérifiable seule sur les téléphones.
