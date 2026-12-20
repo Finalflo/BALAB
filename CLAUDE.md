@@ -4,8 +4,8 @@ Web app installable (PWA) pour iPhone et Android pour aider Florent et Julie à 
 (Florent, Julie, Paul, Elise). Langue du produit et de la doc : **français**.
 
 ## Statut
-Phase de **cadrage** : aucun code applicatif tant que les fonctionnalités et l'architecture
-ne sont pas validées par Florent (validation de l'architecture PWA le 2026-12-20). Voir :
+Cadrage validé le 2026-12-20. En cours : test technique `001-spike-faisabilite` (page jetable dans
+`spike/`, à supprimer après la décision go / no-go). L'app finale commencera avec `002-socle`. Voir :
 - [docs/01-fonctionnalites.md](docs/01-fonctionnalites.md) — proposition fonctionnelle
 - [docs/02-architecture.md](docs/02-architecture.md) — proposition d'architecture
 - [docs/03-workflow-spec-kit.md](docs/03-workflow-spec-kit.md) — méthode de travail

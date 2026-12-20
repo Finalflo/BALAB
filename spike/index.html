@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6f5e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BALAB test">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com https://api.todoist.com; frame-src https://accounts.google.com; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data:">
+  <title>BALAB — test technique</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>BALAB <span class="tag">test technique</span></h1>
+    <p id="mode" class="muted">Chargement…</p>
+  </header>
+
+  <div id="bandeau" role="alert" hidden></div>
+
+  <main>
+    <section id="config" aria-labelledby="t-config">
+      <h2 id="t-config">Configuration</h2>
+      <form id="form-config">
+        <fieldset>
+          <legend>Je suis</legend>
+          <label class="choix"><input type="radio" name="parent" value="florent"> Florent</label>
+          <label class="choix"><input type="radio" name="parent" value="julie"> Julie</label>
+        </fieldset>
+        <label>Mon adresse Google
+          <input type="email" name="monAdresse" autocomplete="email" required>
+        </label>
+        <label>Adresse Google de l'autre parent
+          <input type="email" name="adresseAutreParent" required>
+        </label>
+        <fieldset>
+          <legend>Méthode de connexion testée</legend>
+          <label class="choix"><input type="radio" name="varianteConnexion" value="A-fenetre"> A — fenêtre Google</label>
+          <label class="choix"><input type="radio" name="varianteConnexion" value="B-redirection"> B — redirection</label>
+        </fieldset>
+        <button type="submit">Enregistrer</button>
+        <p id="config-etat" class="muted" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="agendas" aria-labelledby="t-agendas">
+      <h2 id="t-agendas">Agendas — 7 prochains jours</h2>
+      <p class="muted">Autorisation demandée à Google : <strong>lire et modifier les événements de vos agendas</strong> (<code>calendar.events</code>), rien d'autre.</p>
+      <div class="actions">
+        <button id="btn-connexion" type="button">Se connecter à Google</button>
+        <button id="btn-rafraichir" type="button" class="secondaire" disabled>Rafraîchir</button>
+      </div>
+      <div id="reconnexion" hidden>
+        <p>La connexion à Google a expiré.</p>
+        <button id="btn-reconnexion" type="button">Se reconnecter</button>
+      </div>
+      <div id="question-mdp" hidden>
+        <p>Google vous a-t-il demandé votre mot de passe ?</p>
+        <div class="actions">
+          <button type="button" data-mdp="oui" class="secondaire">Oui</button>
+          <button type="button" data-mdp="non" class="secondaire">Non</button>
+        </div>
+      </div>
+      <p id="agendas-etat" class="muted" aria-live="polite"></p>
+      <div id="liste-evenements"></div>
+    </section>
+
+    <section id="evenement" aria-labelledby="t-evenement">
+      <h2 id="t-evenement">Créer un événement de test</h2>
+      <form id="form-evenement">
+        <label>Titre (préfixé « [TEST BALAB] »)
+          <input name="titre" value="Danse" required maxlength="80">
+        </label>
+        <label>Début
+          <input type="datetime-local" name="debut" required>
+        </label>
+        <label>Enfant concerné
+          <select name="enfant"><option value="paul">Paul</option><option value="elise" selected>Elise</option></select>
+        </label>
+        <label>Dépose
+          <select name="depose"><option value="florent">Florent</option><option value="julie">Julie</option></select>
+        </label>
+        <label>Récupère
+          <select name="recupere"><option value="florent">Florent</option><option value="julie" selected>Julie</option></select>
+        </label>
+        <p class="muted">L'autre parent sera invité automatiquement.</p>
+        <button type="submit">Créer l'événement</button>
+      </form>
+      <button id="btn-nettoyer" type="button" class="danger">Supprimer les éléments de test</button>
+      <p id="evenement-etat" class="muted" aria-live="polite"></p>
+    </section>
+
+    <section id="todoist" aria-labelledby="t-todoist">
+      <h2 id="t-todoist">Todoist</h2>
+      <form id="form-todoist">
+        <label>Jeton API Todoist (Paramètres → Intégrations → Développeur)
+          <input type="password" name="jeton" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="actions">
+          <button type="submit">Enregistrer le jeton</button>
+          <button id="btn-effacer-jeton" type="button" class="secondaire">Effacer le jeton</button>
+        </div>
+        <p id="jeton-etat" class="muted"></p>
+      </form>
+      <div class="actions">
+        <button id="btn-projets" type="button">Lister mes projets</button>
+        <button id="btn-tache" type="button" class="secondaire">Créer une tâche de test</button>
+      </div>
+      <p id="todoist-etat" class="muted" aria-live="polite"></p>
+      <ul id="liste-projets" class="liste"></ul>
+      <h3>Tâches de test</h3>
+      <ul id="liste-taches" class="liste"></ul>
+    </section>
+
+    <section id="journal" aria-labelledby="t-journal">
+      <h2 id="t-journal">Journal des ouvertures</h2>
+      <div id="stats"></div>
+      <button id="btn-partager" type="button">Partager le journal</button>
+      <p id="journal-etat" class="muted" aria-live="polite"></p>
+      <ol id="liste-ouvertures" class="liste" reversed></ol>
+    </section>
+  </main>
+</body>
+</html>

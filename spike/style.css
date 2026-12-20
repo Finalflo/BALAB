@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light dark;
+  --fond: #f7f6f2;
+  --carte: #ffffff;
+  --texte: #1d2320;
+  --doux: #5b6560;
+  --accent: #2f6f5e;
+  --accent-texte: #ffffff;
+  --bord: #d9dcd6;
+  --danger: #a8322d;
+  --moi: #2f6f5e;
+  --autre: #7a4fa0;
+  --alerte-fond: #fdecea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #141816;
+    --carte: #1e2421;
+    --texte: #eef1ee;
+    --doux: #a9b3ad;
+    --accent: #6cc3a7;
+    --accent-texte: #0e1a15;
+    --bord: #333c37;
+    --danger: #f08a83;
+    --moi: #6cc3a7;
+    --autre: #c49be6;
+    --alerte-fond: #3a1f1d;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+header, main { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1rem; }
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+h3 { font-size: 1rem; margin: 1rem 0 .5rem; }
+.tag { font-size: .8rem; font-weight: 500; color: var(--doux); }
+.muted { color: var(--doux); font-size: .92rem; }
+section {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 14px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+label { display: block; margin: .6rem 0; }
+input, select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .25rem;
+  padding: .5rem .6rem;
+  font: inherit;
+  color: inherit;
+  background: var(--fond);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+}
+fieldset { border: 0; padding: 0; margin: .6rem 0; }
+legend { padding: 0; margin-bottom: .25rem; }
+label.choix { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: 0; }
+label.choix input { width: 22px; min-height: 22px; margin: 0; }
+button {
+  min-height: 44px;
+  padding: .55rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-texte);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  cursor: pointer;
+}
+button.secondaire { background: transparent; color: var(--accent); }
+button.danger { background: transparent; color: var(--danger); border-color: var(--danger); margin-top: .75rem; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+#bandeau {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+  padding: .75rem 1rem;
+  background: var(--alerte-fond);
+  color: var(--texte);
+  border-left: 4px solid var(--danger);
+  border-radius: 8px;
+}
+.jour { margin: .75rem 0 .25rem; font-weight: 700; text-transform: capitalize; }
+.evt { display: flex; gap: .6rem; padding: .45rem 0; border-top: 1px solid var(--bord); }
+.evt .heure { flex: 0 0 4.2rem; color: var(--doux); font-variant-numeric: tabular-nums; }
+.evt .infos { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pastille { display: inline-block; font-size: .75rem; font-weight: 700; padding: 0 .45rem; border-radius: 999px; border: 1px solid currentColor; margin-left: .3rem; }
+.pastille.moi { color: var(--moi); }
+.pastille.autre { color: var(--autre); }
+.pastille.les-deux { color: var(--texte); }
+.logistique { display: block; font-size: .88rem; color: var(--doux); }
+.liste { padding-left: 1.2rem; }
+.liste li { padding: .3rem 0; overflow-wrap: anywhere; }
+.stat-grille { display: grid; grid-template-columns: 1fr auto; gap: .2rem .75rem; margin: .5rem 0 1rem; }
+.verdict-ok { color: var(--moi); font-weight: 700; }
+.verdict-ko { color: var(--danger); font-weight: 700; }
+code { font-size: .85em; }
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2rem;
+}

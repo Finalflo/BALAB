@@ -22,3 +22,6 @@ android/
 # OS / IDE
 .DS_Store
 *.log
+
+# Spike : surcharge locale de config (jamais commitée)
+spike/config.local.js

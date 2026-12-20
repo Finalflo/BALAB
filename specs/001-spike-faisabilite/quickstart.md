@@ -31,6 +31,11 @@ python3 -m http.server 5173 -d spike   # ouvrir http://localhost:5173 (ajouter c
 
 Attendu : tests au vert ; la page se charge, affiche le formulaire de configuration.
 
+Tests de bout en bout facultatifs (API simulées) : voir [spike/README.md](../../spike/README.md).
+Pour tester en local avec votre vrai identifiant Google sans le commiter, créez
+`spike/config.local.js` contenant `export const GOOGLE_CLIENT_ID = '…';` (ignoré par git, lu
+seulement sur `localhost`).
+
 ## 3. Installation sur les téléphones
 
 - **iPhone** : ouvrir l'adresse dans Safari → Partager → « Sur l'écran d'accueil ».
