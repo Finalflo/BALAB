@@ -4,7 +4,7 @@ Page du test technique [001](../specs/001-spike-faisabilite/spec.md). **Ce dossi
 après la décision go / no-go (tâche T035). Ne pas le réutiliser pour l'app finale.
 
 - Guide de préparation et de test : [quickstart.md](../specs/001-spike-faisabilite/quickstart.md)
-- Tests des fonctions pures : `node --test spike/tests/`
+- Tests des fonctions pures : `node --test 'spike/tests/*.test.js'`
 - En local : `python3 -m http.server 5173 -d spike` puis http://localhost:5173/
 - En ligne : https://finalflo.github.io/BALAB/ (publié depuis `main`)
 

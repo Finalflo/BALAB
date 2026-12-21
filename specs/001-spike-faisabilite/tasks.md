@@ -42,7 +42,7 @@ US1, US2, US4 (P1) → US3 (P2) → US5 (P1, rapport : a besoin des résultats d
 - [X] T004 [P] Créer `spike/manifest.webmanifest` (`name` « BALAB test », `display: standalone`, `start_url` et `scope` relatifs `./`, couleurs, icônes) et générer deux icônes PNG 192 et 512 px unies avec le texte « B » dans `spike/icons/` (aucune photo)
 - [X] T005 [P] Créer `spike/sw.js` : service worker minimal (install/activate/fetch passe-plat) pour l'installabilité, **sans cache de données** (plan, Technical Context)
 - [X] T006 [P] Créer `spike/config.js` exportant `GOOGLE_CLIENT_ID` (valeur vide `""` par défaut, commentaire : identifiant public par nature, voir research R9) `SCOPE_GOOGLE = "https://www.googleapis.com/auth/calendar.events"` (research R4) et `adresseDeRetour()` qui renvoie l'origine + le chemin de la page, toujours terminé par `/`, sans requête ni fragment (`https://finalflo.github.io/BALAB/` en production, quickstart §1)
-- [X] T007 [P] Créer `.github/workflows/spike-pages.yml` : publication du dossier `spike/` sur GitHub Pages via `actions/upload-pages-artifact` et `actions/deploy-pages`, déclenchée sur push de `main` (seule branche autorisée par défaut par GitHub Pages) et manuellement, après exécution de `node --test spike/tests/`
+- [X] T007 [P] Créer `.github/workflows/spike-pages.yml` : publication du dossier `spike/` sur GitHub Pages via `actions/upload-pages-artifact` et `actions/deploy-pages`, déclenchée sur push de `main` (seule branche autorisée par défaut par GitHub Pages) et manuellement, après exécution de `node --test 'spike/tests/*.test.js'`
 - [X] T008 [P] Ajouter au `.gitignore` racine `spike/config.local.js`, et faire charger ce fichier facultatif par `spike/src/app.js` s'il existe (surcharge locale de `GOOGLE_CLIENT_ID` pour le développement, jamais commitée)
 
 ---
@@ -157,7 +157,7 @@ US1, US2, US4 (P1) → US3 (P2) → US5 (P1, rapport : a besoin des résultats d
 
 - [X] T032 [P] Vérifier qu'aucun secret ni donnée réelle n'est dans le repo ni dans son historique : `git log -p | grep -iE "@gmail|@icloud|Bearer [A-Za-z0-9]{20,}"` et un outil de recherche de secrets (par exemple `gitleaks detect`) (SC-006, FR-015)
 - [X] T033 [P] Vérifier dans les outils de développement du navigateur que la page ne contacte que `accounts.google.com`, `www.googleapis.com`, `oauth2.googleapis.com` et `api.todoist.com` (FR-016)
-- [ ] T034 Dérouler `specs/001-spike-faisabilite/quickstart.md` §2 en local (`node --test spike/tests/` au vert, page servie sur `http://localhost:5173`), puis §3 et §4 sur les deux téléphones
+- [ ] T034 Dérouler `specs/001-spike-faisabilite/quickstart.md` §2 en local (`node --test 'spike/tests/*.test.js'` au vert, page servie sur `http://localhost:5173`), puis §3 et §4 sur les deux téléphones
 - [ ] T035 Après la décision : supprimer `spike/` et `.github/workflows/spike-pages.yml`, et reporter dans `docs/02-architecture.md` la variante de connexion retenue et les éventuels ajustements
 
 ---

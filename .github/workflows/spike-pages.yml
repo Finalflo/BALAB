@@ -22,15 +22,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - name: Tests des fonctions pures
-        run: node --test spike/tests/
+        run: node --test 'spike/tests/*.test.js'
+      - name: Préparer le site (sans tests ni outils)
+        run: |
+          mkdir -p _site
+          cp -R spike/. _site/
+          rm -r _site/tests _site/e2e
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
-          path: spike
+          path: _site
       - id: deploiement
         uses: actions/deploy-pages@v4

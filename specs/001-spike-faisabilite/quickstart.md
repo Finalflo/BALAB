@@ -25,7 +25,7 @@ Guide de validation, à suivre par Florent (et Julie à partir de l'étape 4).
 ## 2. Validation locale (développeur)
 
 ```bash
-node --test spike/tests/          # fonctions pures : fusion, statistiques, propriétés BALAB
+node --test 'spike/tests/*.test.js'   # fonctions pures : fusion, statistiques, propriétés BALAB
 python3 -m http.server 5173 -d spike   # ouvrir http://localhost:5173 (ajouter cette origine au client OAuth)
 ```
 
